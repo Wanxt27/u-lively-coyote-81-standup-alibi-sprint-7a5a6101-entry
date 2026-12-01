@@ -18,6 +18,8 @@ const OUTPUT_PATH = join(OUTPUT_DIR, "entry.txt");
 const MAX_CHARS = 180;
 
 // The gate the bounty seals: one line, 1-180 characters, real text.
+// Characters are counted as code points, the way the sealed scorer
+// counts them, not as UTF-16 units — the em-dash must count as one.
 function checkLine(line: string, where: string): void {
   const chars = [...line].length;
   if (chars < 1 || chars > MAX_CHARS) {
@@ -51,4 +53,4 @@ if (onDisk !== ALIBI) {
   throw new Error("written entry does not match the reviewed line");
 }
 
-console.log(`wrote ${OUTPUT_PATH} (${ALIBI.length} characters)`);
+console.log(`wrote ${OUTPUT_PATH} (${[...ALIBI].length} characters)`);
