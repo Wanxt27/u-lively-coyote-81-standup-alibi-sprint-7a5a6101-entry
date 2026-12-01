@@ -28,8 +28,14 @@ function checkLine(line: string, where: string): void {
   if (line.trim().length === 0) {
     throw new Error(`${where}: line must contain more than whitespace`);
   }
-  if (line.includes("\n") || line.includes("\r")) {
-    throw new Error(`${where}: line must be a single line`);
+  if (!line.toLowerCase().includes("standup")) {
+    throw new Error(`${where}: line must be an excuse for missing standup`);
+  }
+  if (!line.includes("fern")) {
+    throw new Error(`${where}: line must keep its concrete detail, the fern`);
+  }
+  if (!line.includes("—")) {
+    throw new Error(`${where}: line must turn on its em-dash twist`);
   }
 }
 
